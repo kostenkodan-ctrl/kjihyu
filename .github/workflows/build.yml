@@ -1,0 +1,35 @@
+
+name: Build JennyNPC
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build plugin
+        run: mvn clean package
+
+      - name: Check plugin.yml
+        run: |
+          jar tf target/JennyNPC-1.0.0.jar | grep plugin.yml
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: JennyNPC
+          path: target/JennyNPC-1.0.0.jar
