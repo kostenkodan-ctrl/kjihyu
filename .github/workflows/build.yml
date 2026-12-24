@@ -14,6 +14,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Show project files
+        run: |
+          echo "Project structure:"
+          find . -maxdepth 6 -type f | sort
+
       - name: Setup Java
         uses: actions/setup-java@v5
         with:
@@ -22,11 +27,17 @@ jobs:
           cache: maven
 
       - name: Build plugin
-        run: mvn clean package
+        run: mvn --batch-mode clean package
 
-      - name: Check plugin.yml
+      - name: Check JAR contents
         run: |
-          jar tf target/JennyNPC-1.0.0.jar | grep plugin.yml
+          echo "JAR contents:"
+          jar tf target/JennyNPC-1.0.0.jar
+          echo "Checking plugin.yml..."
+          jar tf target/JennyNPC-1.0.0.jar | grep -x 'plugin.yml' || {
+            echo "ERROR: plugin.yml is missing!"
+            exit 1
+          }
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
