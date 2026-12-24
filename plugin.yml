@@ -6,19 +6,18 @@ api-version: '1.21'
 
 commands:
   jenny:
-    description: Toggle Jenny NPC
+    description: Toggle Jenny
   allie:
-    description: Toggle Allie NPC
+    description: Toggle Allie
   bee:
-    description: Toggle Bee NPC
+    description: Toggle Bee
   bia:
-    description: Toggle Bia NPC
+    description: Toggle Bia
   ellie:
-    description: Toggle Ellie NPC
+    description: Toggle Ellie
   slime:
-    description: Toggle Slime NPC
+    description: Toggle Slime
 
 permissions:
   jennynpc.use:
     default: op
-
