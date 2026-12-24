@@ -1,0 +1,29 @@
+name: JennyNPC
+version: 1.0.0
+main: me.jennynpc.JennyNPC
+api-version: '1.21'
+author: ChatGPT
+description: Simple toggle NPC commands for Paper 1.21.11
+commands:
+  jenny:
+    description: Toggle the Jenny NPC at your location
+    usage: /jenny
+  allie:
+    description: Toggle the Allie NPC at your location
+    usage: /allie
+  bee:
+    description: Toggle the Bee NPC at your location
+    usage: /bee
+  bia:
+    description: Toggle the Bia NPC at your location
+    usage: /bia
+  ellie:
+    description: Toggle the Ellie NPC at your location
+    usage: /ellie
+  slime:
+    description: Toggle the Slime NPC at your location
+    usage: /slime
+permissions:
+  jennynpc.use:
+    description: Allows using JennyNPC toggle commands
+    default: op
